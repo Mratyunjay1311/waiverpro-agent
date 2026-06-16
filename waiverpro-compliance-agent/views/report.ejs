@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>WaiverPro Report</title>
+  <style>
+    body { font-family: Arial; padding: 20px; }
+    .card {
+      padding: 12px;
+      margin: 10px 0;
+      border-left: 5px solid red;
+      background: #f9f9f9;
+    }
+  </style>
+</head>
+<body>
+
+<h1>WaiverPro Compliance Report</h1>
+
+<h3>Total Issues: <%= report.length %></h3>
+
+<% report.forEach(item => { %>
+
+  <div class="card">
+    <p><b>Page:</b> <%= item.page_url %></p>
+    <p><b>Expected:</b> <%= item.expected %></p>
+    <p><b>Issue:</b> <%= item.discrepancy_reason %></p>
+  </div>
+
+<% }) %>
+
+</body>
+</html>
